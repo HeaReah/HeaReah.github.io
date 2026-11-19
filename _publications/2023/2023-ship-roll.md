@@ -2,7 +2,7 @@
 title: "A data-driven method for multi-step prediction of ship roll motion in high sea states"
 date: 2023-05-15 00:00:00 +0800
 selected: true
-citations: 66
+citations: 80
 pub: "Ocean Engineering"
 pub_date: "276, 114230 (2023)."
 cover: /assets/images/covers/ship-roll-method.png

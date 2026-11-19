@@ -2,7 +2,7 @@
 title: "Path planning of the unmanned surface vehicle in island and reef environments with time-varying vortices"
 date: 2025-03-15 00:00:00 +0800
 selected: true
-citations: 11
+citations: 13
 pub: "Ocean Engineering"
 pub_date: "320, 120231 (2025)."
 authors:

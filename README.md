@@ -1,6 +1,6 @@
 # Xi Zhou's Academic Homepage
 
-Personal academic website for [Xi Zhou](https://xizhoushu.github.io), built with Jekyll and adapted from [academic-homepage](https://github.com/luost26/academic-homepage).
+Personal academic website for [Xi Zhou](https://heareah.github.io), built with Jekyll and adapted from [academic-homepage](https://github.com/luost26/academic-homepage).
 
 ## Local development
 

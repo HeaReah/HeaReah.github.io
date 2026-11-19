@@ -2,7 +2,7 @@
 title: "TemproNet: A transformer-based deep learning model for seawater temperature prediction"
 date: 2024-01-05 00:00:00 +0800
 selected: true
-citations: 61
+citations: 63
 pub: "Ocean Engineering"
 pub_date: "293, 116651 (2024)."
 cover: /assets/images/covers/tempronet-method.png

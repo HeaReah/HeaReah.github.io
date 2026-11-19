@@ -2,7 +2,7 @@
 title: "Incremental learning LSTM for short-term roll forecasting in USVs under varying wave encounter conditions"
 date: 2025-12-27 00:00:00 +0800
 selected: false
-citations: 0
+citations: 1
 pub: "Journal of Ocean Engineering and Science"
 pub_date: "11(2), 563–576 (2026)."
 cover: /assets/images/covers/incremental-learning-method.png

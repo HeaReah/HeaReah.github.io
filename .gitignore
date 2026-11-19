@@ -8,3 +8,4 @@ assets/papers/
 .bundle/
 vendor/
 .DS_Store
+.playwright-cli/
