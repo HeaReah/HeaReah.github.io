@@ -1,83 +1,87 @@
-<div class="row mt-3">
-    <div class="col">
-        <div class="card border-0 shadow-sm bg-white">
-            <div class="card-body p-4">
-                <div class="row" data-masonry='{"percentPosition": true }'>
-                    {% if site.data.profile.education %}
-                    <div class="col-lg-6">
-                        <div class="mx-2 my-1">
-                            <h6>Education</h6>
-                            <ul class="list-unstyled mb-1">
-                                {% for item in site.data.profile.education %}
-                                <li class="media mb-1">
-                                    {% if item.logo %}
-                                    <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" class="institution-logo {{ item.logo_class }} mt-1">
-                                    {% else %}
-                                    <span class="inline-badge badge-monogram mr-1 mt-1">{{ item.badge }}</span>
-                                    {% endif %}
-                                    <div class="media-body">
-                                        <div>{{ item.name }}</div>
-                                        <div class="small">{{ item.dept }}</div>
-                                        <div class="small d-flex">
-                                            <div>{{ item.position }}</div>
-                                            <div class="mt-auto ml-auto no-break"><em>{{ item.date }}</em></div>
-                                        </div>
-                                    </div>
-                                </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                    {% if site.data.profile.experience %}
-                    <div class="col-lg-6">
-                        <div class="mx-2 my-1">
-                            <h6>Experience</h6>
-                            <ul class="list-unstyled mb-1">
-                                {% for item in site.data.profile.experience %}
-                                <li class="media mb-1">
-                                    {% if item.logo %}
-                                    <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" class="institution-logo {{ item.logo_class }} mt-1">
-                                    {% else %}
-                                    <span class="inline-badge badge-monogram mr-1 mt-1">{{ item.badge }}</span>
-                                    {% endif %}
-                                    <div class="media-body">
-                                        <div>{{ item.name }}</div>
-                                        <div class="small">{{ item.dept }}</div>
-                                        <div class="small d-flex">
-                                            <div>{{ item.position }}</div>
-                                            <div class="mt-auto ml-auto no-break"><em>{{ item.date }}</em></div>
-                                        </div>
-                                    </div>
-                                </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                    {% if site.data.profile.awards %}
-                    <div class="col-lg-6">
-                        <div class="mx-2 my-1">
-                            <h6>Honors & Awards</h6>
-                            <ul class="list small pl-3 mb-1">
-                                {% for item in site.data.profile.awards %}
-                                <li>
-                                    <div class="d-flex">
-                                        <div>{{ item.name }}</div>
-                                        <div class="ml-auto mt-auto no-break"><em>{{ item.date }}</em></div>
-                                    </div>
-                                </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                </div>
-
-            </div>
+<section class="bento-grid" aria-label="Experience and Education">
+    {% if site.data.profile.experience %}
+    <div class="tonal-tile">
+        <div class="tile-header">
+            <span class="section-eyebrow">Experience</span>
         </div>
+        <ul class="list-unstyled tile-list">
+            {% for item in site.data.profile.experience %}
+            <li class="tile-entry">
+                <div class="logo-badge">
+                    {% if item.logo %}
+                    <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" class="institution-logo {{ item.logo_class }}">
+                    {% else %}
+                    <span class="badge-monogram">{{ item.badge }}</span>
+                    {% endif %}
+                </div>
+                <div class="tile-entry-body">
+                    {%- assign name_parts = item.name | split: " · " -%}
+                    <div class="tile-entry-title">{{ name_parts[0] }}</div>
+                    {% if name_parts.size > 1 %}
+                    <div class="tile-entry-sub">{{ name_parts[1] }}</div>
+                    {% endif %}
+                    {% if item.dept %}
+                    <div class="tile-entry-dept">{{ item.dept }}</div>
+                    {% endif %}
+                    <div class="tile-entry-meta">
+                        <span>{{ item.position }}</span>
+                        <span class="tile-date-pill no-break">{{ item.date }}</span>
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
     </div>
-</div>
+    {% endif %}
+
+    {% if site.data.profile.education %}
+    <div class="tonal-tile">
+        <div class="tile-header">
+            <span class="section-eyebrow">Education</span>
+        </div>
+        <ul class="list-unstyled tile-list">
+            {% for item in site.data.profile.education %}
+            <li class="tile-entry">
+                <div class="logo-badge">
+                    {% if item.logo %}
+                    <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" class="institution-logo {{ item.logo_class }}">
+                    {% else %}
+                    <span class="badge-monogram">{{ item.badge }}</span>
+                    {% endif %}
+                </div>
+                <div class="tile-entry-body">
+                    {%- assign name_parts = item.name | split: " · " -%}
+                    <div class="tile-entry-title">{{ name_parts[0] }}</div>
+                    {% if name_parts.size > 1 %}
+                    <div class="tile-entry-sub">{{ name_parts[1] }}</div>
+                    {% endif %}
+                    {% if item.dept %}
+                    <div class="tile-entry-dept">{{ item.dept }}</div>
+                    {% endif %}
+                    <div class="tile-entry-meta">
+                        <span>{{ item.position }}</span>
+                        <span class="tile-date-pill no-break">{{ item.date }}</span>
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    {% if site.data.profile.awards %}
+    <div class="tonal-tile bento-span-full">
+        <div class="tile-header">
+            <span class="section-eyebrow">Honors &amp; Awards</span>
+        </div>
+        <ul class="list-unstyled tile-list">
+            {% for item in site.data.profile.awards %}
+            <li class="award-entry">
+                <span>{{ item.name }}</span>
+                <span class="tile-date-pill no-break">{{ item.date }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</section>

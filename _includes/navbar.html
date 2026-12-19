@@ -1,18 +1,41 @@
-<nav class="navbar navbar-expand-sm navbar-light fixed-top mb-5 shadow-sm">
+{% if site.data.profile.gscholar %}
+{%- if site.data.profile.gscholar contains 'scholar.google' -%}
+{%- assign navbar_gscholar_url = site.data.profile.gscholar -%}
+{%- else -%}
+{%- assign navbar_gscholar_url = 'https://scholar.google.com/citations?user=' | append: site.data.profile.gscholar -%}
+{%- endif -%}
+{% endif %}
+<header class="site-nav-wrap fixed-top">
     <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
-        <a class="navbar-brand"><strong>{{site.data.profile.navbar_name}}</strong></a>
-        <button class="navbar-toggler" style="font-size: 1em; padding: 0.5em;" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="fas fa-map"></i> Menu
-        </button>
+        <nav class="navbar navbar-expand-sm navbar-light tonal-navbar" aria-label="Main navigation">
+            <a class="navbar-brand tonal-brand" href="{{ '/' | relative_url }}">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>{{ site.data.profile.navbar_name }}</span>
+            </a>
 
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav ml-auto">
-                {% for item in site.data.navigation.pages %}
-                <li class="nav-item {% if item.name == page.navbar_title or include.active_page == item.name %}active{% endif %}">
-                    <a class="nav-link" href="{{ item.url | relative_url }}">{{ item.name }}</a>
-                </li>
-                {% endfor %}
-            </ul>
-        </div>
+            <button class="navbar-toggler tonal-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                Menu
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav tonal-nav-pills ml-sm-auto">
+                    {% for item in site.data.navigation.pages %}
+                    {% assign is_active = false %}
+                    {% if item.name == page.navbar_title or include.active_page == item.name %}
+                        {% assign is_active = true %}
+                    {% endif %}
+                    <li class="nav-item {% if is_active %}active{% endif %}">
+                        <a class="nav-link" href="{{ item.url | relative_url }}" {% if is_active %}aria-current="page"{% endif %}>{{ item.name }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                {% if navbar_gscholar_url %}
+                <a class="tonal-cta-btn tonal-nav-cta ml-sm-3" target="_blank" rel="noopener noreferrer" href="{{ navbar_gscholar_url }}">
+                    Scholar <span aria-hidden="true">↗</span>
+                </a>
+                {% endif %}
+            </div>
+        </nav>
     </div>
-</nav>
+</header>

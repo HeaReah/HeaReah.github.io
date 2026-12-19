@@ -10,11 +10,20 @@ body_attr: >-
 
 <div class="row">
     <div class="col-12">
-        <h2 class="pt-4">Publications</h2>
-        <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
-            {% for item in publications %}
-                {% include widgets/publication_item.html item=item hide_bottom_border=forloop.last first=forloop.first last=forloop.last %}
-            {% endfor %}
-        </div>
+        <header class="page-header">
+            <div class="section-eyebrow">Research Archive</div>
+            <div class="page-header-row">
+                <h1 class="page-display-title">All <em>Publications</em></h1>
+                <span class="tonal-count-pill">{{ publications | size }} Papers</span>
+            </div>
+        </header>
+
+        <section class="tonal-card publications-card" aria-label="All publications">
+            <div class="publication-list">
+                {% for item in publications %}
+                    {% include widgets/publication_item.html item=item hide_bottom_border=forloop.last first=forloop.first last=forloop.last %}
+                {% endfor %}
+            </div>
+        </section>
     </div>
 </div>

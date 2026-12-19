@@ -1,101 +1,100 @@
-<div class="row sticky-top" style="top: 80px">
-    <div class="col">
-        <div class="card border-0 shadow-sm bg-white">
-            <div class="card-body px-4 pt-4 pb-3">
-                <div class="row">
-                    <div class="col">
-                        <div class="figure flow-figure">
-                            <img class="profile-portrait" src="{{ site.data.profile.portrait | relative_url }}" alt="{{ site.data.profile.primary_name }}">
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col text-center h4">
-                        {{ site.data.profile.primary_name }}
-                        <small class="text-muted ml-1">{{ site.data.profile.secondary_name }}</small>
-                    </div>
-                </div>
+<aside class="profile-sidebar sticky-top">
+    <div class="tonal-card profile-card">
+        <div class="profile-portrait-frame">
+            <img class="profile-portrait" src="{{ site.data.profile.portrait | relative_url }}" alt="{{ site.data.profile.primary_name }}">
+        </div>
 
-                <div class="row small">
-                    <div class="col text-center">
-                        {% for position in site.data.profile.positions %}
-                        {{ position.name }}<br/>
-                        {% endfor %}
-                    </div>
-                </div>
+        <div class="profile-identity">
+            <h1 class="profile-name">
+                {{ site.data.profile.primary_name }}
+                {% if site.data.profile.secondary_name %}
+                <span class="profile-name-secondary">{{ site.data.profile.secondary_name }}</span>
+                {% endif %}
+            </h1>
 
-                <div class="row small">
-                    <div class="col text-center">
-                        <a class="email-text" href="mailto:{{ site.data.profile.email | encode_email }}">
-                            {{ site.data.profile.email | replace: "@", "(at)" }}
-                        </a>
-                    </div>
-                </div>
+            <div class="profile-positions">
+                {% for position in site.data.profile.positions %}
+                <div class="profile-position-line{% if forloop.first %} is-primary{% endif %}">{{ position.name }}</div>
+                {% endfor %}
+            </div>
+        </div>
 
-                <div class="row pt-2">
-                    <div class="col text-center h4">
-                        {% if site.data.profile.gscholar %}
-                        {%- if site.data.profile.gscholar contains 'scholar.google' -%}
-                        {%- assign gscholar_url = site.data.profile.gscholar -%}
-                        {%- else -%}
-                        {%- assign gscholar_url = 'https://scholar.google.com/citations?user=' | append: site.data.profile.gscholar -%}
-                        {%- endif -%}
-                        <a class="px-1 no-break" target="_blank" href="{{ gscholar_url }}">
-                            <i class="fab fa-google-scholar"></i>
-                        </a>
-                        {% endif %}
-                        
-                        {% if site.data.profile.github %}
-                        <a class="px-1 no-break" target="_blank" href="https://github.com/{{ site.data.profile.github }}">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        {% endif %}
+        {% if site.data.profile.research_interests %}
+        <div class="profile-interests" aria-label="Research interests">
+            {% for topic in site.data.profile.research_interests %}
+            <span class="tonal-chip">{{ topic }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
 
-                        {% if site.data.profile.wechat_qrcode %}
-                        <a class="px-1 no-break" data-toggle="modal" data-target="#modal-wechat">
-                            <i class="fab fa-weixin"></i>
-                        </a>
-                        {% endif %}
+        <div class="profile-contact">
+            {% if site.data.profile.email %}
+            <a class="email-pill" href="mailto:{{ site.data.profile.email | encode_email }}">
+                <i class="far fa-envelope" aria-hidden="true"></i>
+                <span class="email-text">{{ site.data.profile.email | replace: "@", "(at)" }}</span>
+            </a>
+            {% endif %}
 
-                        {% if site.data.profile.twitter %}
-                        <a class="px-1 no-break" target="_blank" href="https://twitter.com/{{ site.data.profile.twitter }}">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        {% endif %}
+            <div class="profile-socials">
+                {% if site.data.profile.gscholar %}
+                {%- if site.data.profile.gscholar contains 'scholar.google' -%}
+                {%- assign gscholar_url = site.data.profile.gscholar -%}
+                {%- else -%}
+                {%- assign gscholar_url = 'https://scholar.google.com/citations?user=' | append: site.data.profile.gscholar -%}
+                {%- endif -%}
+                <a class="social-icon-btn" target="_blank" rel="noopener noreferrer" href="{{ gscholar_url }}" aria-label="Google Scholar" title="Google Scholar">
+                    <i class="fab fa-google-scholar" aria-hidden="true"></i>
+                </a>
+                {% endif %}
 
-                        {% if site.data.profile.linkedin %}
-                        <a class="px-1 no-break" target="_blank" href="https://www.linkedin.com/in/{{ site.data.profile.linkedin }}">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        {% endif %}
+                {% if site.data.profile.github %}
+                <a class="social-icon-btn" target="_blank" rel="noopener noreferrer" href="https://github.com/{{ site.data.profile.github }}" aria-label="GitHub" title="GitHub">
+                    <i class="fab fa-github" aria-hidden="true"></i>
+                </a>
+                {% endif %}
 
-                        {% if site.data.profile.orcid %}
-                        <a class="px-1 no-break" target="_blank" href="https://orcid.org/{{ site.data.profile.orcid }}">
-                            <i class="fab fa-orcid"></i>
-                        </a>
-                        {% endif %}
-                    </div>
-                </div>
+                {% if site.data.profile.wechat_qrcode %}
+                <button type="button" class="social-icon-btn" data-toggle="modal" data-target="#modal-wechat" aria-label="WeChat" title="WeChat">
+                    <i class="fab fa-weixin" aria-hidden="true"></i>
+                </button>
+                {% endif %}
+
+                {% if site.data.profile.twitter %}
+                <a class="social-icon-btn" target="_blank" rel="noopener noreferrer" href="https://twitter.com/{{ site.data.profile.twitter }}" aria-label="Twitter" title="Twitter">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+                {% endif %}
+
+                {% if site.data.profile.linkedin %}
+                <a class="social-icon-btn" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/{{ site.data.profile.linkedin }}" aria-label="LinkedIn" title="LinkedIn">
+                    <i class="fab fa-linkedin" aria-hidden="true"></i>
+                </a>
+                {% endif %}
+
+                {% if site.data.profile.orcid %}
+                <a class="social-icon-btn" target="_blank" rel="noopener noreferrer" href="https://orcid.org/{{ site.data.profile.orcid }}" aria-label="ORCID" title="ORCID">
+                    <i class="fab fa-orcid" aria-hidden="true"></i>
+                </a>
+                {% endif %}
             </div>
         </div>
     </div>
-</div>
-
+</aside>
 
 {% if site.data.profile.wechat_qrcode %}
 <div class="modal fade" id="modal-wechat" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-sm">
         <div class="modal-content">
             <div class="modal-body p-0">
-                <img src="{{ site.data.profile.wechat_qrcode | relative_url }}" class="img-fluid">
+                <img src="{{ site.data.profile.wechat_qrcode | relative_url }}" class="img-fluid" alt="WeChat QR code">
             </div>
             {% if site.data.profile.wechat_prompt %}
-            <div class="modal-body p-1">
+            <div class="modal-body p-2">
                 {{ site.data.profile.wechat_prompt }}
             </div>
             {% endif %}
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+                <button type="button" class="tonal-cta-btn" data-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
